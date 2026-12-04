@@ -2,11 +2,12 @@ import { Header } from './components/Header';
 import { AdUnit } from './components/AdUnit';
 import { Footer } from './components/Footer';
 import {
-  LEADERBOARD_AD,
-  GRID_ADS,
-  MEDIUM_RECTANGLE_ADS,
-  HORIZONTAL_BANNER_ADS,
-  SIDEBAR_ADS,
+  AD_728X90_LEADERBOARD,
+  AD_320X50_MOBILE,
+  GRID_SLOTS,
+  MEDIUM_RECTANGLE_SLOTS,
+  HORIZONTAL_BANNER_SLOTS,
+  SIDEBAR_SLOTS,
 } from './data/ads';
 
 export function App() {
@@ -25,13 +26,14 @@ export function App() {
             <h1 id="leaderboard-heading" className="page-title">
               Sponsored Placement Showcase
             </h1>
-            <p className="page-subtitle">
-              A minimal directory of standard, clearly labeled advertising
-              formats with direct, transparent destination links.
-            </p>
           </div>
 
-          <AdUnit ad={LEADERBOARD_AD} />
+          <div className="leaderboard-desktop">
+            <AdUnit ad={AD_728X90_LEADERBOARD} />
+          </div>
+          <div className="leaderboard-mobile">
+            <AdUnit ad={AD_320X50_MOBILE} />
+          </div>
         </section>
 
         {/* Two-column area: Main Ad Placements + Desktop Sidebar */}
@@ -51,7 +53,7 @@ export function App() {
               </div>
 
               <div className="ad-card-grid">
-                {GRID_ADS.map((ad) => (
+                {GRID_SLOTS.map((ad) => (
                   <AdUnit key={ad.id} ad={ad} />
                 ))}
               </div>
@@ -67,11 +69,11 @@ export function App() {
                 <h2 id="mrec-heading" className="section-title">
                   Medium Rectangle Placements
                 </h2>
-                <span className="section-meta">300 × 250 standard</span>
+                <span className="section-meta">300 × 250</span>
               </div>
 
               <div className="mrec-grid">
-                {MEDIUM_RECTANGLE_ADS.map((ad) => (
+                {MEDIUM_RECTANGLE_SLOTS.map((ad) => (
                   <AdUnit key={ad.id} ad={ad} />
                 ))}
               </div>
@@ -87,11 +89,11 @@ export function App() {
                 <h2 id="banners-heading" className="section-title">
                   Horizontal Banner Placements
                 </h2>
-                <span className="section-meta">728 × 90 responsive</span>
+                <span className="section-meta">728 × 90 · 468 × 60 · 320 × 50</span>
               </div>
 
               <div className="banner-stack">
-                {HORIZONTAL_BANNER_ADS.map((ad) => (
+                {HORIZONTAL_BANNER_SLOTS.map((ad) => (
                   <AdUnit key={ad.id} ad={ad} />
                 ))}
               </div>
@@ -113,7 +115,7 @@ export function App() {
               </div>
 
               <div className="sidebar-stack">
-                {SIDEBAR_ADS.map((ad) => (
+                {SIDEBAR_SLOTS.map((ad) => (
                   <AdUnit key={ad.id} ad={ad} />
                 ))}
               </div>

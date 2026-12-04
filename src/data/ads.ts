@@ -1,240 +1,202 @@
 export type AdLabel = 'Sponsored' | 'Advertisement';
 
-export type AdPlacementType =
-  | 'leaderboard'
-  | 'card'
-  | 'medium-rectangle'
-  | 'horizontal-banner'
-  | 'sidebar-tall'
-  | 'sidebar-compact';
+export type AdSlotKind = 'iframe-script' | 'native-container' | 'direct-image';
 
-export interface AdPlacement {
+export interface AdSlotConfig {
   id: string;
-  placement: AdPlacementType;
   label: AdLabel;
   formatTag: string;
-  advertiser: string;
-  headline: string;
-  description: string;
-  ctaText: string;
-  /** Configurable advertiser landing page URL */
-  destinationUrl: string;
-  /** Transparent, human-readable destination shown on the ad unit */
-  displayUrl: string;
-  /** Subtle accent used only for the minimal brand mark */
-  brandColor: string;
-  brandInitials: string;
+  kind: AdSlotKind;
+  width?: number;
+  height?: number;
+  /** Used by 'iframe-script' slots (#5, #6, #7, #8, #9, #10) */
+  adKey?: string;
+  scriptSrc?: string;
+  /** Used by 'native-container' slot (#2) */
+  containerId?: string;
+  /** Used by 'direct-image' slot (#4) */
+  destinationUrl?: string;
 }
 
 /**
- * Centralized advertisement configuration.
- * Update `destinationUrl` and creative fields here to point any slot
- * to a different advertiser landing page.
+ * All 10 configured sponsor placements:
+ * - #1 & #3: Loaded globally in index.html
+ * - #2: Native banner container (5064ddbdd9494722ba9cf221f5e2d830)
+ * - #4: Direct sponsor link (https://arwf.org/4/b87fedd3809eb560309b1d0ca63ce1b1)
+ * - #5: 468x60 banner (378f598e9a8121cdbcbb9cccbf74821d)
+ * - #6: 160x300 skyscraper (d3472255a3f0d6e49d5f3733b7ab0ad8)
+ * - #7: 300x250 medium rectangle (cca156e3f3815c70cc9d0d4778bf6890)
+ * - #8: 160x600 wide skyscraper (c3e592a5382186fb92f331fc516140e2)
+ * - #9: 728x90 leaderboard (ac470905d4347778a7fa42eadd550087)
+ * - #10: 320x50 mobile banner (55d2abd6ab51653f7ad3f56a19d445a4)
  */
-export const LEADERBOARD_AD: AdPlacement = {
-  id: 'leaderboard-primary',
-  placement: 'leaderboard',
+
+export const AD_728X90_LEADERBOARD: AdSlotConfig = {
+  id: 'slot-leaderboard-728x90',
   label: 'Sponsored',
-  formatTag: 'Leaderboard · 970×160',
-  advertiser: 'Kestrel Cloud',
-  headline: 'Global edge caching for static and dynamic web apps.',
-  description:
-    'Deploy sub-30ms edge nodes across 40+ regions with zero-config TLS and predictable flat-rate bandwidth.',
-  ctaText: 'Explore Kestrel',
-  destinationUrl: 'https://example.com/kestrel-cloud?ref=vellum-leaderboard',
-  displayUrl: 'example.com/kestrel-cloud',
-  brandColor: '#111827',
-  brandInitials: 'KC',
+  formatTag: '728 × 90',
+  kind: 'iframe-script',
+  width: 728,
+  height: 90,
+  adKey: 'ac470905d4347778a7fa42eadd550087',
+  scriptSrc: 'https://bicea.org/22/ac470905d4347778a7fa42eadd550087',
 };
 
-export const GRID_ADS: AdPlacement[] = [
+export const AD_320X50_MOBILE: AdSlotConfig = {
+  id: 'slot-mobile-320x50',
+  label: 'Sponsored',
+  formatTag: '320 × 50',
+  kind: 'iframe-script',
+  width: 320,
+  height: 50,
+  adKey: '55d2abd6ab51653f7ad3f56a19d445a4',
+  scriptSrc: 'https://bicea.org/22/55d2abd6ab51653f7ad3f56a19d445a4',
+};
+
+export const GRID_SLOTS: AdSlotConfig[] = [
   {
-    id: 'card-nordic-type',
-    placement: 'card',
+    id: 'slot-grid-native',
     label: 'Sponsored',
-    formatTag: 'Card · Responsive',
-    advertiser: 'Nordic Type Foundry',
-    headline: 'Precision variable sans-serif families for digital products.',
-    description:
-      'Optical-size tuned typography engineered for crisp UI legibility across high-DPI displays.',
-    ctaText: 'View Specimens',
-    destinationUrl: 'https://example.com/nordic-type?ref=vellum-grid-1',
-    displayUrl: 'example.com/nordic-type',
-    brandColor: '#1e3a8a',
-    brandInitials: 'NT',
+    formatTag: 'Native',
+    kind: 'native-container',
+    containerId: 'container-5064ddbdd9494722ba9cf221f5e2d830',
+    scriptSrc: 'https://bicea.org/21/5064ddbdd9494722ba9cf221f5e2d830',
   },
   {
-    id: 'card-monolith-audio',
-    placement: 'card',
+    id: 'slot-grid-300x250',
     label: 'Advertisement',
-    formatTag: 'Card · Responsive',
-    advertiser: 'Monolith Acoustics',
-    headline: 'Machined aluminum desktop monitors for studio reference.',
-    description:
-      'Flat frequency response in a compact anodized enclosure designed for quiet workspaces.',
-    ctaText: 'See Series II',
-    destinationUrl: 'https://example.com/monolith-audio?ref=vellum-grid-2',
-    displayUrl: 'example.com/monolith-audio',
-    brandColor: '#374151',
-    brandInitials: 'MA',
+    formatTag: '300 × 250',
+    kind: 'iframe-script',
+    width: 300,
+    height: 250,
+    adKey: 'cca156e3f3815c70cc9d0d4778bf6890',
+    scriptSrc: 'https://bicea.org/22/cca156e3f3815c70cc9d0d4778bf6890',
   },
   {
-    id: 'card-clearmetrics',
-    placement: 'card',
+    id: 'slot-grid-direct-1',
     label: 'Sponsored',
-    formatTag: 'Card · Responsive',
-    advertiser: 'ClearMetrics',
-    headline: 'Cookieless web analytics built for privacy-first teams.',
-    description:
-      'Lightweight 1.4 KB script with real-time referral attribution and zero personal data storage.',
-    ctaText: 'Start Free Trial',
-    destinationUrl: 'https://example.com/clearmetrics?ref=vellum-grid-3',
-    displayUrl: 'example.com/clearmetrics',
-    brandColor: '#0f766e',
-    brandInitials: 'CM',
+    formatTag: 'Sponsor Link',
+    kind: 'direct-image',
+    width: 300,
+    height: 250,
+    destinationUrl: 'https://arwf.org/4/b87fedd3809eb560309b1d0ca63ce1b1',
   },
   {
-    id: 'card-forma-cad',
-    placement: 'card',
+    id: 'slot-grid-468x60',
     label: 'Advertisement',
-    formatTag: 'Card · Responsive',
-    advertiser: 'Forma Studio',
-    headline: 'Browser-native vector & CAD prototyping for hardware teams.',
-    description:
-      'Collaborate on tolerances, export STEP files, and review revisions in real time.',
-    ctaText: 'Try Forma',
-    destinationUrl: 'https://example.com/forma-studio?ref=vellum-grid-4',
-    displayUrl: 'example.com/forma-studio',
-    brandColor: '#4338ca',
-    brandInitials: 'FS',
+    formatTag: '468 × 60',
+    kind: 'iframe-script',
+    width: 468,
+    height: 60,
+    adKey: '378f598e9a8121cdbcbb9cccbf74821d',
+    scriptSrc: 'https://bicea.org/22/378f598e9a8121cdbcbb9cccbf74821d',
   },
   {
-    id: 'card-verge-pay',
-    placement: 'card',
+    id: 'slot-grid-160x300',
     label: 'Sponsored',
-    formatTag: 'Card · Responsive',
-    advertiser: 'Ledgerline',
-    headline: 'Automated multi-currency invoicing for independent studios.',
-    description:
-      'Send clean PDF invoices, reconcile payouts, and export quarterly tax summaries effortlessly.',
-    ctaText: 'Learn More',
-    destinationUrl: 'https://example.com/ledgerline?ref=vellum-grid-5',
-    displayUrl: 'example.com/ledgerline',
-    brandColor: '#0369a1',
-    brandInitials: 'LL',
+    formatTag: '160 × 300',
+    kind: 'iframe-script',
+    width: 160,
+    height: 300,
+    adKey: 'd3472255a3f0d6e49d5f3733b7ab0ad8',
+    scriptSrc: 'https://bicea.org/22/d3472255a3f0d6e49d5f3733b7ab0ad8',
   },
   {
-    id: 'card-archive-drive',
-    placement: 'card',
+    id: 'slot-grid-320x50',
     label: 'Advertisement',
-    formatTag: 'Card · Responsive',
-    advertiser: 'Vaultis Storage',
-    headline: 'End-to-end encrypted object storage for creative archives.',
-    description:
-      'Immutable cold-tier backups with S3-compatible endpoints and instant checksum verification.',
-    ctaText: 'View Pricing',
-    destinationUrl: 'https://example.com/vaultis?ref=vellum-grid-6',
-    displayUrl: 'example.com/vaultis',
-    brandColor: '#1f2937',
-    brandInitials: 'VS',
+    formatTag: '320 × 50',
+    kind: 'iframe-script',
+    width: 320,
+    height: 50,
+    adKey: '55d2abd6ab51653f7ad3f56a19d445a4',
+    scriptSrc: 'https://bicea.org/22/55d2abd6ab51653f7ad3f56a19d445a4',
   },
 ];
 
-export const MEDIUM_RECTANGLE_ADS: AdPlacement[] = [
+export const MEDIUM_RECTANGLE_SLOTS: AdSlotConfig[] = [
   {
-    id: 'mrec-atelier-desk',
-    placement: 'medium-rectangle',
+    id: 'slot-mrec-1',
     label: 'Advertisement',
-    formatTag: 'Medium Rectangle · 300×250',
-    advertiser: 'Atelier Desk Co.',
-    headline: 'Modular solid-ash worktables built to last decades.',
-    description:
-      'Concealed cable channels, matte linoleum surfaces, and tool-free assembly.',
-    ctaText: 'Browse Collection',
-    destinationUrl: 'https://example.com/atelier-desk?ref=vellum-mrec-1',
-    displayUrl: 'example.com/atelier-desk',
-    brandColor: '#78350f',
-    brandInitials: 'AD',
+    formatTag: '300 × 250',
+    kind: 'iframe-script',
+    width: 300,
+    height: 250,
+    adKey: 'cca156e3f3815c70cc9d0d4778bf6890',
+    scriptSrc: 'https://bicea.org/22/cca156e3f3815c70cc9d0d4778bf6890',
   },
   {
-    id: 'mrec-trace-api',
-    placement: 'medium-rectangle',
+    id: 'slot-mrec-2',
     label: 'Sponsored',
-    formatTag: 'Medium Rectangle · 300×250',
-    advertiser: 'TraceAPI',
-    headline: 'Deterministic API monitoring from 25 global checkpoints.',
-    description:
-      'Instant latency histograms, schema drift alerts, and Slack/webhook notifications.',
-    ctaText: 'Inspect Docs',
-    destinationUrl: 'https://example.com/traceapi?ref=vellum-mrec-2',
-    displayUrl: 'example.com/traceapi',
-    brandColor: '#1d4ed8',
-    brandInitials: 'TA',
+    formatTag: '300 × 250',
+    kind: 'direct-image',
+    width: 300,
+    height: 250,
+    destinationUrl: 'https://arwf.org/4/b87fedd3809eb560309b1d0ca63ce1b1',
   },
 ];
 
-export const HORIZONTAL_BANNER_ADS: AdPlacement[] = [
+export const HORIZONTAL_BANNER_SLOTS: AdSlotConfig[] = [
   {
-    id: 'banner-standard-1',
-    placement: 'horizontal-banner',
+    id: 'slot-banner-728x90',
     label: 'Sponsored',
-    formatTag: 'Horizontal Banner · 728×90',
-    advertiser: 'Beacon CI',
-    headline: 'Fast, reproducible container builds without YAML sprawl.',
-    description:
-      'Native TypeScript build pipelines with distributed layer caching.',
-    ctaText: 'Get Started',
-    destinationUrl: 'https://example.com/beacon-ci?ref=vellum-banner-1',
-    displayUrl: 'example.com/beacon-ci',
-    brandColor: '#0f172a',
-    brandInitials: 'BC',
+    formatTag: '728 × 90',
+    kind: 'iframe-script',
+    width: 728,
+    height: 90,
+    adKey: 'ac470905d4347778a7fa42eadd550087',
+    scriptSrc: 'https://bicea.org/22/ac470905d4347778a7fa42eadd550087',
   },
   {
-    id: 'banner-standard-2',
-    placement: 'horizontal-banner',
+    id: 'slot-banner-468x60',
     label: 'Advertisement',
-    formatTag: 'Horizontal Banner · 728×90',
-    advertiser: 'Paperlight Press',
-    headline: 'Annual monograph on minimalist interface architecture.',
-    description:
-      '240 pages of grid systems, Swiss typography, and modern digital craft. Ships worldwide.',
-    ctaText: 'Order Edition',
-    destinationUrl: 'https://example.com/paperlight-press?ref=vellum-banner-2',
-    displayUrl: 'example.com/paperlight-press',
-    brandColor: '#4b5563',
-    brandInitials: 'PP',
+    formatTag: '468 × 60',
+    kind: 'iframe-script',
+    width: 468,
+    height: 60,
+    adKey: '378f598e9a8121cdbcbb9cccbf74821d',
+    scriptSrc: 'https://bicea.org/22/378f598e9a8121cdbcbb9cccbf74821d',
+  },
+  {
+    id: 'slot-banner-320x50',
+    label: 'Sponsored',
+    formatTag: '320 × 50',
+    kind: 'iframe-script',
+    width: 320,
+    height: 50,
+    adKey: '55d2abd6ab51653f7ad3f56a19d445a4',
+    scriptSrc: 'https://bicea.org/22/55d2abd6ab51653f7ad3f56a19d445a4',
   },
 ];
 
-export const SIDEBAR_ADS: AdPlacement[] = [
+export const SIDEBAR_SLOTS: AdSlotConfig[] = [
   {
-    id: 'sidebar-halfpage',
-    placement: 'sidebar-tall',
+    id: 'slot-sidebar-160x600',
     label: 'Advertisement',
-    formatTag: 'Half-Page · 300×600',
-    advertiser: 'Sable Hardware',
-    headline: 'Wireless mechanical keyboard with machined brass weight.',
-    description:
-      'Low-profile tactile switches, tri-mode connectivity, and 90-day battery life in a 65% anodized aluminum frame.',
-    ctaText: 'Configure Yours',
-    destinationUrl: 'https://example.com/sable-hardware?ref=vellum-sidebar-1',
-    displayUrl: 'example.com/sable-hardware',
-    brandColor: '#18181b',
-    brandInitials: 'SH',
+    formatTag: '160 × 600',
+    kind: 'iframe-script',
+    width: 160,
+    height: 600,
+    adKey: 'c3e592a5382186fb92f331fc516140e2',
+    scriptSrc: 'https://bicea.org/22/c3e592a5382186fb92f331fc516140e2',
   },
   {
-    id: 'sidebar-compact',
-    placement: 'sidebar-compact',
+    id: 'slot-sidebar-160x300',
     label: 'Sponsored',
-    formatTag: 'Sidebar · 300×250',
-    advertiser: 'Relay Mail',
-    headline: 'Transactional email delivery with 99.98% inbox placement.',
-    description:
-      'Clean REST API, DKIM/DMARC automation, and 30-day delivery logs.',
-    ctaText: 'Read API Guide',
-    destinationUrl: 'https://example.com/relay-mail?ref=vellum-sidebar-2',
-    displayUrl: 'example.com/relay-mail',
-    brandColor: '#047857',
-    brandInitials: 'RM',
+    formatTag: '160 × 300',
+    kind: 'iframe-script',
+    width: 160,
+    height: 300,
+    adKey: 'd3472255a3f0d6e49d5f3733b7ab0ad8',
+    scriptSrc: 'https://bicea.org/22/d3472255a3f0d6e49d5f3733b7ab0ad8',
+  },
+  {
+    id: 'slot-sidebar-300x250',
+    label: 'Advertisement',
+    formatTag: '300 × 250',
+    kind: 'iframe-script',
+    width: 300,
+    height: 250,
+    adKey: 'cca156e3f3815c70cc9d0d4778bf6890',
+    scriptSrc: 'https://bicea.org/22/cca156e3f3815c70cc9d0d4778bf6890',
   },
 ];
