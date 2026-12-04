@@ -15,17 +15,6 @@
       rel="stylesheet"
     />
 
-    <!-- Placement #1 -->
-    <script
-      data-cfasync="false"
-      src="https://afders.org/1/46a98e7ae4807970727d20a23c9bcab5"
-    ></script>
-    <!-- Placement #3 -->
-    <script
-      data-cfasync="false"
-      src="https://bicea.org/14/3018fa36baeeaae688e4314eab6a9774"
-    ></script>
-
     <style>
       :root {
         --bg-page: #ffffff;
@@ -292,40 +281,10 @@
         min-height: 60px;
       }
 
-      .ad-iframe {
+      .ad-placeholder-box {
         display: block;
-        border: 0;
         max-width: 100%;
         flex-shrink: 0;
-      }
-
-      .ad-native-host {
-        width: 100%;
-        min-height: 250px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .ad-image-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        max-width: 100%;
-        text-decoration: none;
-        border-radius: var(--radius-sm);
-      }
-
-      .ad-image-link:focus-visible {
-        outline: 2px solid var(--text-primary);
-        outline-offset: 2px;
-      }
-
-      .ad-sponsor-img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-        border-radius: var(--radius-sm);
       }
 
       /* 7. Footer */
@@ -488,7 +447,7 @@
             <h1 id="leaderboard-heading" class="page-title">Sponsored Placement Showcase</h1>
           </div>
 
-          <!-- Placement #9: 728x90 Leaderboard (Desktop/Windows) -->
+          <!-- 728x90 Leaderboard (Desktop/Windows) -->
           <div class="leaderboard-desktop">
             <div class="ad-unit">
               <div class="ad-unit__meta">
@@ -496,21 +455,12 @@
                 <span class="ad-format">728 × 90</span>
               </div>
               <div class="ad-slot-frame">
-                <iframe
-                  title="Sponsored 728x90"
-                  width="728"
-                  height="90"
-                  frameborder="0"
-                  scrolling="no"
-                  loading="lazy"
-                  class="ad-iframe"
-                  srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'ac470905d4347778a7fa42eadd550087','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/ac470905d4347778a7fa42eadd550087'></script></body></html>"
-                ></iframe>
+                <div class="ad-placeholder-box" style="width: 728px; height: 90px;"></div>
               </div>
             </div>
           </div>
 
-          <!-- Placement #10: 320x50 Mobile Banner (Android/Mobile) -->
+          <!-- 320x50 Mobile Banner (Android/Mobile) -->
           <div class="leaderboard-mobile">
             <div class="ad-unit">
               <div class="ad-unit__meta">
@@ -518,16 +468,7 @@
                 <span class="ad-format">320 × 50</span>
               </div>
               <div class="ad-slot-frame">
-                <iframe
-                  title="Sponsored 320x50"
-                  width="320"
-                  height="50"
-                  frameborder="0"
-                  scrolling="no"
-                  loading="lazy"
-                  class="ad-iframe"
-                  srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'55d2abd6ab51653f7ad3f56a19d445a4','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/55d2abd6ab51653f7ad3f56a19d445a4'></script></body></html>"
-                ></iframe>
+                <div class="ad-placeholder-box" style="width: 320px; height: 50px;"></div>
               </div>
             </div>
           </div>
@@ -544,122 +485,69 @@
               </div>
 
               <div class="ad-card-grid">
-                <!-- Grid 1: Placement #2 (Native Banner) -->
+                <!-- Grid 1: Native -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
                     <span class="ad-format">Native</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <div class="ad-native-host">
-                      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/5064ddbdd9494722ba9cf221f5e2d830"></script>
-                      <div id="container-5064ddbdd9494722ba9cf221f5e2d830"></div>
-                    </div>
+                    <div class="ad-placeholder-box" style="width: 100%; height: 250px;"></div>
                   </div>
                 </div>
 
-                <!-- Grid 2: Placement #7 (300x250) -->
+                <!-- Grid 2: 300x250 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">300 × 250</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 300x250"
-                      width="300"
-                      height="250"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'cca156e3f3815c70cc9d0d4778bf6890','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/cca156e3f3815c70cc9d0d4778bf6890'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 300px; height: 250px;"></div>
                   </div>
                 </div>
 
-                <!-- Grid 3: Placement #4 (Direct Sponsor Link Image) -->
+                <!-- Grid 3: 300x250 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
-                    <span class="ad-format">Sponsor Link</span>
+                    <span class="ad-format">300 × 250</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <a
-                      href="https://arwf.org/4/b87fedd3809eb560309b1d0ca63ce1b1"
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      class="ad-image-link"
-                      aria-label="Sponsored Sponsor Link"
-                    >
-                      <img
-                        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250' viewBox='0 0 300 250' fill='none'%3E%3Crect width='300' height='250' rx='8' fill='%23F8FAFC'/%3E%3Crect x='0.5' y='0.5' width='299' height='249' rx='7.5' stroke='%23E2E8F0'/%3E%3Ccircle cx='150' cy='110' r='42' fill='%230F172A'/%3E%3Cpath d='M138 110L148 100L164 116L154 126L138 110Z' fill='%23FFFFFF'/%3E%3Crect x='95' y='172' width='110' height='8' rx='4' fill='%23CBD5E1'/%3E%3Crect x='120' y='188' width='60' height='6' rx='3' fill='%23E2E8F0'/%3E%3C/svg%3E"
-                        alt="Sponsored placement"
-                        width="300"
-                        height="250"
-                        class="ad-sponsor-img"
-                      />
-                    </a>
+                    <div class="ad-placeholder-box" style="width: 300px; height: 250px;"></div>
                   </div>
                 </div>
 
-                <!-- Grid 4: Placement #5 (468x60) -->
+                <!-- Grid 4: 468x60 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">468 × 60</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 468x60"
-                      width="468"
-                      height="60"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'378f598e9a8121cdbcbb9cccbf74821d','format':'iframe','height':60,'width':468,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/378f598e9a8121cdbcbb9cccbf74821d'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 468px; height: 60px;"></div>
                   </div>
                 </div>
 
-                <!-- Grid 5: Placement #6 (160x300) -->
+                <!-- Grid 5: 160x300 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
                     <span class="ad-format">160 × 300</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Sponsored 160x300"
-                      width="160"
-                      height="300"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'d3472255a3f0d6e49d5f3733b7ab0ad8','format':'iframe','height':300,'width':160,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/d3472255a3f0d6e49d5f3733b7ab0ad8'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 160px; height: 300px;"></div>
                   </div>
                 </div>
 
-                <!-- Grid 6: Placement #10 (320x50) -->
+                <!-- Grid 6: 320x50 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">320 × 50</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 320x50"
-                      width="320"
-                      height="50"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'55d2abd6ab51653f7ad3f56a19d445a4','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/55d2abd6ab51653f7ad3f56a19d445a4'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 320px; height: 50px;"></div>
                   </div>
                 </div>
               </div>
@@ -673,48 +561,25 @@
               </div>
 
               <div class="mrec-grid">
-                <!-- MREC 1: Placement #7 (300x250) -->
+                <!-- MREC 1: 300x250 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">300 × 250</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 300x250"
-                      width="300"
-                      height="250"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'cca156e3f3815c70cc9d0d4778bf6890','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/cca156e3f3815c70cc9d0d4778bf6890'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 300px; height: 250px;"></div>
                   </div>
                 </div>
 
-                <!-- MREC 2: Placement #4 (Direct Sponsor Link Image) -->
+                <!-- MREC 2: 300x250 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
                     <span class="ad-format">300 × 250</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <a
-                      href="https://arwf.org/4/b87fedd3809eb560309b1d0ca63ce1b1"
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      class="ad-image-link"
-                      aria-label="Sponsored 300 x 250"
-                    >
-                      <img
-                        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250' viewBox='0 0 300 250' fill='none'%3E%3Crect width='300' height='250' rx='8' fill='%23F8FAFC'/%3E%3Crect x='0.5' y='0.5' width='299' height='249' rx='7.5' stroke='%23E2E8F0'/%3E%3Ccircle cx='150' cy='110' r='42' fill='%230F172A'/%3E%3Cpath d='M138 110L148 100L164 116L154 126L138 110Z' fill='%23FFFFFF'/%3E%3Crect x='95' y='172' width='110' height='8' rx='4' fill='%23CBD5E1'/%3E%3Crect x='120' y='188' width='60' height='6' rx='3' fill='%23E2E8F0'/%3E%3C/svg%3E"
-                        alt="Sponsored placement"
-                        width="300"
-                        height="250"
-                        class="ad-sponsor-img"
-                      />
-                    </a>
+                    <div class="ad-placeholder-box" style="width: 300px; height: 250px;"></div>
                   </div>
                 </div>
               </div>
@@ -728,63 +593,36 @@
               </div>
 
               <div class="banner-stack">
-                <!-- Banner 1: Placement #9 (728x90) -->
+                <!-- Banner 1: 728x90 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
                     <span class="ad-format">728 × 90</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Sponsored 728x90"
-                      width="728"
-                      height="90"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'ac470905d4347778a7fa42eadd550087','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/ac470905d4347778a7fa42eadd550087'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 728px; height: 90px;"></div>
                   </div>
                 </div>
 
-                <!-- Banner 2: Placement #5 (468x60) -->
+                <!-- Banner 2: 468x60 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">468 × 60</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 468x60"
-                      width="468"
-                      height="60"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'378f598e9a8121cdbcbb9cccbf74821d','format':'iframe','height':60,'width':468,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/378f598e9a8121cdbcbb9cccbf74821d'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 468px; height: 60px;"></div>
                   </div>
                 </div>
 
-                <!-- Banner 3: Placement #10 (320x50) -->
+                <!-- Banner 3: 320x50 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
                     <span class="ad-format">320 × 50</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Sponsored 320x50"
-                      width="320"
-                      height="50"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'55d2abd6ab51653f7ad3f56a19d445a4','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/55d2abd6ab51653f7ad3f56a19d445a4'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 320px; height: 50px;"></div>
                   </div>
                 </div>
               </div>
@@ -800,63 +638,36 @@
               </div>
 
               <div class="sidebar-stack">
-                <!-- Sidebar 1: Placement #8 (160x600) -->
+                <!-- Sidebar 1: 160x600 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">160 × 600</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 160x600"
-                      width="160"
-                      height="600"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'c3e592a5382186fb92f331fc516140e2','format':'iframe','height':600,'width':160,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/c3e592a5382186fb92f331fc516140e2'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 160px; height: 600px;"></div>
                   </div>
                 </div>
 
-                <!-- Sidebar 2: Placement #6 (160x300) -->
+                <!-- Sidebar 2: 160x300 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Sponsored</span>
                     <span class="ad-format">160 × 300</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Sponsored 160x300"
-                      width="160"
-                      height="300"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'d3472255a3f0d6e49d5f3733b7ab0ad8','format':'iframe','height':300,'width':160,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/d3472255a3f0d6e49d5f3733b7ab0ad8'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 160px; height: 300px;"></div>
                   </div>
                 </div>
 
-                <!-- Sidebar 3: Placement #7 (300x250) -->
+                <!-- Sidebar 3: 300x250 -->
                 <div class="ad-unit">
                   <div class="ad-unit__meta">
                     <span class="ad-badge">Advertisement</span>
                     <span class="ad-format">300 × 250</span>
                   </div>
                   <div class="ad-slot-frame">
-                    <iframe
-                      title="Advertisement 300x250"
-                      width="300"
-                      height="250"
-                      frameborder="0"
-                      scrolling="no"
-                      loading="lazy"
-                      class="ad-iframe"
-                      srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent;}</style></head><body><script>atOptions={'key':'cca156e3f3815c70cc9d0d4778bf6890','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync='false' src='https://bicea.org/22/cca156e3f3815c70cc9d0d4778bf6890'></script></body></html>"
-                    ></iframe>
+                    <div class="ad-placeholder-box" style="width: 300px; height: 250px;"></div>
                   </div>
                 </div>
               </div>
